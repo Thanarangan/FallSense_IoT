@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FallSense - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .dashboard-container {
+            padding: 20px;
+        }
+        .video-container {
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .incidents-container {
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            max-height: 480px;
+            overflow-y: auto;
+        }
+        .navbar {
+            margin-bottom: 20px;
+        }
+        .incident-item {
+            border-left: 4px solid #dc3545;
+            margin-bottom: 15px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .incident-item i {
+            width: 20px;
+            color: #6c757d;
+            margin-right: 5px;
+        }
+        .incident-details {
+            padding-left: 5px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">FallSense Dashboard</a>
+            <div class="navbar-nav ms-auto">
+                <span class="nav-item nav-link text-light">Welcome, {{ caretaker_name }}</span>
+                <a class="nav-link" href="{{ url_for('logout') }}">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container dashboard-container">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="video-container">
+                    <h3 class="mb-3">Live Feed</h3>
+                    <img src="{{ url_for('video_feed') }}" width="100%" alt="Live Feed">
+                </div>
+            </div>
+            <div class="col-md-4">
+                    <div class="incidents-container">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h3 class="mb-0">Recent Incidents</h3>
+                            <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addChildModal">
+                                <i class="fas fa-user-plus"></i> Add Child
+                            </button>
+                        </div>
+                        {% if error %}
+                        <div class="alert alert-danger">{{ error }}</div>
+                        {% endif %}
+                        {% for incident in incidents %}
+                        <div class="incident-item">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <h5 class="mb-1">{{ incident.child_name }}</h5>
+                                <span class="badge bg-danger">Fall Detected</span>
+                            </div>
+                            <div class="incident-details">
+                                <p class="mb-1">
+                                    <i class="fas fa-clock"></i>
+                                    <span class="text-muted" title="{{ incident.fall_time.strftime('%Y-%m-%d %H:%M:%S') }}">
+                                        {{ incident.time_ago }}
+                                    </span>
+                                </p>
+                                <p class="mb-1 small">
+                                    <i class="fas fa-envelope"></i>
+                                    Alert Status: 
+                                    {% if incident.alert_sent %}
+                                    <span class="text-success">Sent</span>
+                                    {% else %}
+                                    <span class="text-warning">Pending</span>
+                                    {% endif %}
+                                </p>
+                                <div class="mt-2 small">
+                                    <p class="mb-1">
+                                        <i class="fas fa-user"></i>
+                                        Parent: {{ incident.parent_email }}
+                                    </p>
+                                    <p class="mb-0">
+                                        <i class="fas fa-user-shield"></i>
+                                        Caretaker: {{ incident.caretaker_email }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                        {% if not incidents %}
+                        <div class="text-center py-4">
+                            <p class="text-muted">No incidents recorded</p>
+                        </div>
+                        {% endif %}
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+<!-- Add Child Modal -->
+<div class="modal fade" id="addChildModal" tabindex="-1" aria-labelledby="addChildModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="POST" action="{{ url_for('add_child') }}">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addChildModalLabel">Register New Child</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="child_name" class="form-label">Child Name</label>
+                        <input type="text" class="form-control" id="child_name" name="child_name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="parent_email" class="form-label">Parent Email</label>
+                        <input type="email" class="form-control" id="parent_email" name="parent_email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="caretaker_email" class="form-label">Caretaker Email</label>
+                        <input type="email" class="form-control" id="caretaker_email" name="caretaker_email" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Child</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

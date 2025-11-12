@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FallSense — Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root{--brand:#2563eb;--accent:#06b6d4}
+        body{background:linear-gradient(180deg,#f8fafc 0%, #eef2ff 100%);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+        .hero{padding:80px 0}
+        .card-cta{border-radius:12px;box-shadow:0 8px 30px rgba(37,99,235,0.08)}
+        .feature{padding:18px;border-radius:10px;background:#fff;margin-bottom:12px;box-shadow:0 4px 12px rgba(15,23,42,0.04)}
+        .logo{font-weight:700;color:var(--brand);letter-spacing:0.2px}
+        .btn-ghost{background:transparent;border:2px solid rgba(37,99,235,0.12);color:var(--brand)}
+        footer{padding:18px 0;color:#6b7280}
+        @media(min-width:992px){.hero{padding:100px 0}}
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-transparent px-3">
+        <div class="container">
+            <a class="navbar-brand logo" href="{{ url_for('index') }}">FallSense</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ url_for('index') }}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('about') }}">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('contact') }}">Contact</a>
+                    </li>
+                </ul>
+                <div>
+                    {% if caretaker_name %}
+                    <span class="me-3 text-muted">Welcome, {{ caretaker_name }}</span>
+                    <a class="btn btn-outline-secondary me-2" href="{{ url_for('dashboard') }}">Dashboard</a>
+                    <a class="btn btn-outline-danger" href="{{ url_for('logout') }}">Logout</a>
+                    {% else %}
+                    <a class="btn btn-outline-primary me-2" href="{{ url_for('login') }}">Login</a>
+                    <a class="btn btn-primary" href="{{ url_for('signup') }}">Sign up</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container hero">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4">
+                <div class="card card-cta p-4">
+                    <h1 class="h2 mb-3">Child Monitoring System — Real-time safety</h1>
+                    <p class="lead text-muted mb-4">Monitor children continuously, receive instant fall alerts, and review incident history from a simple, secure dashboard.</p>
+                    <div class="d-flex gap-2">
+                        <a class="btn btn-primary btn-lg" href="{{ url_for('signup') }}">Start Monitoring</a>
+                        <a class="btn btn-ghost btn-lg" href="{{ url_for('login') }}">Already have an account?</a>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <div class="feature">
+                        <strong>Live streaming</strong>
+                        <div class="text-muted">Securely view live camera feed in the dashboard.</div>
+                    </div>
+                    <div class="feature">
+                        <strong>Automatic alerts</strong>
+                        <div class="text-muted">Email alerts are sent to parents and caretakers on detected falls.</div>
+                    </div>
+                    <div class="feature">
+                        <strong>Event history</strong>
+                        <div class="text-muted">Review recent incidents with timestamps and contact info.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card p-0 overflow-hidden position-relative" style="background-color: #0A2647;">
+                    <img src="{{ url_for('static', filename='images/land.png') }}" 
+                         class="img-fluid w-100" 
+                         alt="Fall Detection with Childcare"
+                         style="height: 480px; object-fit: cover;">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="container text-center">
+        <small>© {{ now.year }} FallSense — Monitoring made simple</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

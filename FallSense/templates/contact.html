@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FallSense — Contact Us</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body{background:linear-gradient(180deg,#f8fafc 0%, #eef2ff 100%);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;min-height:100vh}
+        .logo{font-weight:700;color:#2563eb;letter-spacing:0.2px}
+        .contact-section{padding:80px 0}
+        .contact-card{background:#fff;border-radius:12px;padding:32px;box-shadow:0 4px 12px rgba(15,23,42,0.04)}
+        .contact-info{background:rgba(37,99,235,0.03);border-radius:8px;padding:24px}
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-transparent px-3">
+        <div class="container">
+            <a class="navbar-brand logo" href="{{ url_for('index') }}">FallSense</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('index') }}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('about') }}">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ url_for('contact') }}">Contact</a>
+                    </li>
+                </ul>
+                <div>
+                    {% if caretaker_name %}
+                    <span class="me-3 text-muted">Welcome, {{ caretaker_name }}</span>
+                    <a class="btn btn-outline-secondary me-2" href="{{ url_for('dashboard') }}">Dashboard</a>
+                    <a class="btn btn-outline-danger" href="{{ url_for('logout') }}">Logout</a>
+                    {% else %}
+                    <a class="btn btn-outline-primary me-2" href="{{ url_for('login') }}">Login</a>
+                    <a class="btn btn-primary" href="{{ url_for('signup') }}">Sign up</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="contact-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="contact-card">
+                        <h1 class="text-center mb-4">Contact Us</h1>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-4 mb-md-0">
+                                <div class="contact-info">
+                                    <h4>Support</h4>
+                                    <p class="mb-2">Need help with FallSense?</p>
+                                    <a href="mailto:support@fallsense.example" class="text-primary">support@fallsense.example</a>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="contact-info">
+                                    <h4>Sales</h4>
+                                    <p class="mb-2">Interested in FallSense?</p>
+                                    <a href="mailto:sales@fallsense.example" class="text-primary">sales@fallsense.example</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form action="{{ url_for('contact_submit') }}" method="POST">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Your Name</label>
+                                <input type="text" class="form-control" id="name" name="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">Subject</label>
+                                <input type="text" class="form-control" id="subject" name="subject" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary btn-lg px-5">Send Message</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

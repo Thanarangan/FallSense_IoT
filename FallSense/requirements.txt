@@ -1,0 +1,8 @@
+flask
+flask-cors
+opencv-python
+mediapipe
+face_recognition
+numpy
+werkzeug
+psycopg2-binary
